@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>AI Impact Survey - Tool Usage</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="survey_db.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#4edea3",
+                        "on-primary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "background": "#f8f9ff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "secondary": "#006c49",
+                        "surface-variant": "#d3e4fe",
+                        "on-secondary-container": "#00714d",
+                        "surface-container-high": "#dce9ff",
+                        "inverse-surface": "#213145",
+                        "surface-bright": "#f8f9ff",
+                        "on-tertiary-fixed": "#2a1700",
+                        "on-surface": "#0b1c30",
+                        "tertiary-fixed": "#ffddb8",
+                        "surface-dim": "#cbdbf5",
+                        "primary": "#004ac6",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-container": "#996100",
+                        "outline-variant": "#c3c6d7",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "surface-tint": "#0053db",
+                        "error": "#ba1a1a",
+                        "tertiary": "#784b00",
+                        "outline": "#737686",
+                        "on-primary-container": "#eeefff",
+                        "primary-container": "#2563eb",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "on-secondary-fixed-variant": "#005236",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-background": "#0b1c30",
+                        "surface-container": "#e5eeff",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed": "#00174b",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "on-tertiary-container": "#ffeedd",
+                        "primary-fixed": "#dbe1ff",
+                        "surface-container-highest": "#d3e4fe",
+                        "secondary-container": "#6cf8bb",
+                        "on-error-container": "#93000a",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-primary": "#b4c5ff",
+                        "on-surface-variant": "#434655",
+                        "on-secondary-fixed": "#002113",
+                        "surface": "#f8f9ff",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "surface-container-low": "#eff4ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "container-padding": "20px",
+                        "stack-sm": "12px",
+                        "gutter": "16px",
+                        "stack-lg": "40px",
+                        "stack-md": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Plus Jakarta Sans"],
+                        "label-md": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "headline-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .survey-card-shadow {
+            box-shadow: 0px 4px 12px rgba(0,0,0,0.05);
+        }
+        .progress-gradient {
+            background: linear-gradient(90deg, #0053db 0%, #2563eb 100%);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-background font-body-md text-on-surface custom-scrollbar">
+<!-- Top Navigation Anchor -->
+<header class="fixed top-0 left-0 w-full bg-surface z-50 border-b border-outline-variant h-16 flex items-center justify-between px-container-padding transition-all duration-300">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center overflow-hidden border-2 border-white shadow-sm">
+<img class="w-full h-full object-cover" data-alt="A friendly, high-fidelity 3D robot mascot with glowing blue eyes and a helpful expression, designed in a clean corporate modern aesthetic. The character is set against a soft, academic blue gradient background, appearing intelligent and encouraging for a survey application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjvw2nLKieKWAzqrqihRWnolAnw7c-_c2CheIKoVAaruFhwyrFfKYC3HLO3FiDn3vXq3HT4fALehzYOUgUIZGtnZKJHtwIr1IeJjNR9hpWbLdRv7OnRYNUDPqGwTG4KHHCbs3sJpwj8koSBNFSG3Ry33M6BTx2bo-1Lu_EVyGqHmUF2reeXzvqDTT0ebcPWXrNtwvYKos40jceItV4b89og-oj7gHbRd_nF3dn_wqgjK8oeAPY1S5V"/>
+</div>
+<div class="flex flex-col">
+<span class="text-on-surface font-headline-sm text-headline-sm leading-tight font-bold">Impact of AI Tools</span>
+<span class="text-on-surface-variant font-label-md text-label-md">Grade 12 Academic Study</span>
+</div>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined text-primary">more_vert</span>
+</button>
+<!-- Top Progress Bar -->
+<div class="absolute bottom-0 left-0 w-full h-1 bg-surface-container">
+<div class="h-full progress-gradient transition-all duration-500 ease-out" style="width: 40%;"></div>
+</div>
+</header>
+<main class="pt-24 pb-24 px-container-padding max-w-2xl mx-auto space-y-stack-md">
+<!-- Section Header -->
+<div class="flex items-center gap-3 mb-6 animate-fade-in">
+<div class="w-8 h-8 rounded-lg bg-secondary-container flex items-center justify-center text-on-secondary-container shadow-sm">
+<span class="material-symbols-outlined text-[18px]">smart_toy</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Part II. AI Tool Usage</h2>
+</div>
+<!-- Question 1: Tool Selection -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 survey-card-shadow space-y-4">
+<div class="space-y-1">
+<span class="text-primary font-label-lg uppercase tracking-wider">Question 1</span>
+<p class="font-headline-sm text-headline-sm text-on-surface">Which AI tool(s) have you used for your academic tasks?</p>
+<p class="text-on-surface-variant font-body-sm italic">Select one.</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<!-- Tool Card: ChatGPT -->
+<label class="flex items-center gap-3 p-3 border border-outline-variant rounded-xl cursor-pointer hover:border-primary/50 transition-all group has-[:checked]:bg-surface-container-low has-[:checked]:border-primary">
+<input class="w-5 h-5 rounded-full border-outline text-primary focus:ring-primary" name="tool_select" type="radio"/>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">chat_bubble</span>
+<span class="font-body-md text-on-surface">ChatGPT</span>
+</div>
+</label>
+<!-- Tool Card: Google Gemini -->
+<label class="flex items-center gap-3 p-3 border border-outline-variant rounded-xl cursor-pointer hover:border-primary/50 transition-all group has-[:checked]:bg-surface-container-low has-[:checked]:border-primary">
+<input class="w-5 h-5 rounded-full border-outline text-primary focus:ring-primary" name="tool_select" type="radio"/>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">auto_awesome</span>
+<span class="font-body-md text-on-surface">Google Gemini</span>
+</div>
+</label>
+<!-- Tool Card: Grammarly -->
+<label class="flex items-center gap-3 p-3 border border-outline-variant rounded-xl cursor-pointer hover:border-primary/50 transition-all group has-[:checked]:bg-surface-container-low has-[:checked]:border-primary">
+<input class="w-5 h-5 rounded-full border-outline text-primary focus:ring-primary" name="tool_select" type="radio"/>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">spellcheck</span>
+<span class="font-body-md text-on-surface">Grammarly</span>
+</div>
+</label>
+<!-- Tool Card: Perplexity AI -->
+<label class="flex items-center gap-3 p-3 border border-outline-variant rounded-xl cursor-pointer hover:border-primary/50 transition-all group has-[:checked]:bg-surface-container-low has-[:checked]:border-primary">
+<input class="w-5 h-5 rounded-full border-outline text-primary focus:ring-primary" name="tool_select" type="radio"/>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">search_insights</span>
+<span class="font-body-md text-on-surface">Perplexity AI</span>
+</div>
+</label>
+<!-- Tool Card: QuillBot -->
+<label class="flex items-center gap-3 p-3 border border-outline-variant rounded-xl cursor-pointer hover:border-primary/50 transition-all group has-[:checked]:bg-surface-container-low has-[:checked]:border-primary">
+<input class="w-5 h-5 rounded-full border-outline text-primary focus:ring-primary" name="tool_select" type="radio"/>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">edit_note</span>
+<span class="font-body-md text-on-surface">QuillBot</span>
+</div>
+</label>
+<!-- Tool Card: Canva AI -->
+<label class="flex items-center gap-3 p-3 border border-outline-variant rounded-xl cursor-pointer hover:border-primary/50 transition-all group has-[:checked]:bg-surface-container-low has-[:checked]:border-primary">
+<input class="w-5 h-5 rounded-full border-outline text-primary focus:ring-primary" name="tool_select" type="radio"/>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">palette</span>
+<span class="font-body-md text-on-surface">Canva AI</span>
+</div>
+</label>
+<!-- Tool Card: Dola AI -->
+<label class="flex items-center gap-3 p-3 border border-outline-variant rounded-xl cursor-pointer hover:border-primary/50 transition-all group has-[:checked]:bg-surface-container-low has-[:checked]:border-primary">
+<input class="w-5 h-5 rounded-full border-outline text-primary focus:ring-primary" name="tool_select" type="radio"/>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">calendar_month</span>
+<span class="font-body-md text-on-surface">Dola AI</span>
+</div>
+</label>
+<!-- Tool Card: Claude -->
+<label class="flex items-center gap-3 p-3 border border-outline-variant rounded-xl cursor-pointer hover:border-primary/50 transition-all group has-[:checked]:bg-surface-container-low has-[:checked]:border-primary">
+<input class="w-5 h-5 rounded-full border-outline text-primary focus:ring-primary" name="tool_select" type="radio"/>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">psychology</span>
+<span class="font-body-md text-on-surface">Claude</span>
+</div>
+</label>
+<!-- Tool Card: DeepSeek -->
+<label class="flex items-center gap-3 p-3 border border-outline-variant rounded-xl cursor-pointer hover:border-primary/50 transition-all group has-[:checked]:bg-surface-container-low has-[:checked]:border-primary">
+<input class="w-5 h-5 rounded-full border-outline text-primary focus:ring-primary" name="tool_select" type="radio"/>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">model_training</span>
+<span class="font-body-md text-on-surface">DeepSeek</span>
+</div>
+</label>
+<!-- Tool Card: Photomath -->
+<label class="flex items-center gap-3 p-3 border border-outline-variant rounded-xl cursor-pointer hover:border-primary/50 transition-all group has-[:checked]:bg-surface-container-low has-[:checked]:border-primary">
+<input class="w-5 h-5 rounded-full border-outline text-primary focus:ring-primary" name="tool_select" type="radio"/>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">calculate</span>
+<span class="font-body-md text-on-surface">Photomath</span>
+</div>
+</label>
+<!-- Tool Card: Gamma -->
+<label class="flex items-center gap-3 p-3 border border-outline-variant rounded-xl cursor-pointer hover:border-primary/50 transition-all group has-[:checked]:bg-surface-container-low has-[:checked]:border-primary">
+<input class="w-5 h-5 rounded-full border-outline text-primary focus:ring-primary" name="tool_select" type="radio"/>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">present_to_all</span>
+<span class="font-body-md text-on-surface">Gamma</span>
+</div>
+</label>
+<!-- Tool Card: Meta AI -->
+<label class="flex items-center gap-3 p-3 border border-outline-variant rounded-xl cursor-pointer hover:border-primary/50 transition-all group has-[:checked]:bg-surface-container-low has-[:checked]:border-primary">
+<input class="w-5 h-5 rounded-full border-outline text-primary focus:ring-primary" name="tool_select" type="radio"/>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">all_inclusive</span>
+<span class="font-body-md text-on-surface">Meta AI</span>
+</div>
+</label>
+</div>
+<!-- Other Input -->
+<div class="pt-2">
+<label class="block font-label-lg text-on-surface mb-2">Other (please specify)</label>
+<input class="w-full bg-surface-container-low border-outline-variant focus:border-primary focus:ring-primary rounded-lg font-body-md px-4 py-2 transition-all" placeholder="Type tool name..." type="text"/>
+</div>
+</div><div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 survey-card-shadow space-y-4">
+<div class="space-y-1">
+<span class="text-primary font-label-lg uppercase tracking-wider">Question 2</span>
+<p class="font-headline-sm text-headline-sm text-on-surface">What do you usually use AI tools for?</p>
+<p class="text-on-surface-variant font-body-sm italic">Select at least 3.</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<label class="flex items-center gap-3 p-3 border border-outline-variant rounded-xl cursor-pointer hover:border-primary/50 transition-all group has-[:checked]:bg-surface-container-low has-[:checked]:border-primary">
+<input class="w-5 h-5 rounded border-outline text-primary focus:ring-primary" name="usage" type="checkbox"/>
+<span class="font-body-md text-on-surface">Researching information</span>
+</label>
+<label class="flex items-center gap-3 p-3 border border-outline-variant rounded-xl cursor-pointer hover:border-primary/50 transition-all group has-[:checked]:bg-surface-container-low has-[:checked]:border-primary">
+<input class="w-5 h-5 rounded border-outline text-primary focus:ring-primary" name="usage" type="checkbox"/>
+<span class="font-body-md text-on-surface">Answering assignments</span>
+</label>
+<label class="flex items-center gap-3 p-3 border border-outline-variant rounded-xl cursor-pointer hover:border-primary/50 transition-all group has-[:checked]:bg-surface-container-low has-[:checked]:border-primary">
+<input class="w-5 h-5 rounded border-outline text-primary focus:ring-primary" name="usage" type="checkbox"/>
+<span class="font-body-md text-on-surface">Writing essays, reports, or reflection papers</span>
+</label>
+<label class="flex items-center gap-3 p-3 border border-outline-variant rounded-xl cursor-pointer hover:border-primary/50 transition-all group has-[:checked]:bg-surface-container-low has-[:checked]:border-primary">
+<input class="w-5 h-5 rounded border-outline text-primary focus:ring-primary" name="usage" type="checkbox"/>
+<span class="font-body-md text-on-surface">Summarizing lessons or articles</span>
+</label>
+<label class="flex items-center gap-3 p-3 border border-outline-variant rounded-xl cursor-pointer hover:border-primary/50 transition-all group has-[:checked]:bg-surface-container-low has-[:checked]:border-primary">
+<input class="w-5 h-5 rounded border-outline text-primary focus:ring-primary" name="usage" type="checkbox"/>
+<span class="font-body-md text-on-surface">Solving mathematics problems</span>
+</label>
+<label class="flex items-center gap-3 p-3 border border-outline-variant rounded-xl cursor-pointer hover:border-primary/50 transition-all group has-[:checked]:bg-surface-container-low has-[:checked]:border-primary">
+<input class="w-5 h-5 rounded border-outline text-primary focus:ring-primary" name="usage" type="checkbox"/>
+<span class="font-body-md text-on-surface">Checking grammar and spelling</span>
+</label>
+<label class="flex items-center gap-3 p-3 border border-outline-variant rounded-xl cursor-pointer hover:border-primary/50 transition-all group has-[:checked]:bg-surface-container-low has-[:checked]:border-primary">
+<input class="w-5 h-5 rounded border-outline text-primary focus:ring-primary" name="usage" type="checkbox"/>
+<span class="font-body-md text-on-surface">Creating presentations</span>
+</label>
+<label class="flex items-center gap-3 p-3 border border-outline-variant rounded-xl cursor-pointer hover:border-primary/50 transition-all group has-[:checked]:bg-surface-container-low has-[:checked]:border-primary">
+<input class="w-5 h-5 rounded border-outline text-primary focus:ring-primary" name="usage" type="checkbox"/>
+<span class="font-body-md text-on-surface">Reviewing for quizzes and examinations</span>
+</label>
+<label class="flex items-center gap-3 p-3 border border-outline-variant rounded-xl cursor-pointer hover:border-primary/50 transition-all group has-[:checked]:bg-surface-container-low has-[:checked]:border-primary">
+<input class="w-5 h-5 rounded border-outline text-primary focus:ring-primary" name="usage" type="checkbox"/>
+<span class="font-body-md text-on-surface">Brainstorming ideas</span>
+</label>
+<label class="flex items-center gap-3 p-3 border border-outline-variant rounded-xl cursor-pointer hover:border-primary/50 transition-all group has-[:checked]:bg-surface-container-low has-[:checked]:border-primary">
+<input class="w-5 h-5 rounded border-outline text-primary focus:ring-primary" name="usage" type="checkbox"/>
+<span class="font-body-md text-on-surface">Translating words or sentences</span>
+</label>
+<label class="flex items-center gap-3 p-3 border border-outline-variant rounded-xl cursor-pointer hover:border-primary/50 transition-all group has-[:checked]:bg-surface-container-low has-[:checked]:border-primary">
+<input class="w-5 h-5 rounded border-outline text-primary focus:ring-primary" name="usage" type="checkbox"/>
+<span class="font-body-md text-on-surface">Coding or programming</span>
+</label>
+<label class="flex items-center gap-3 p-3 border border-outline-variant rounded-xl cursor-pointer hover:border-primary/50 transition-all group has-[:checked]:bg-surface-container-low has-[:checked]:border-primary">
+<input class="w-5 h-5 rounded border-outline text-primary focus:ring-primary" name="usage" type="checkbox"/>
+<span class="font-body-md text-on-surface">Other</span>
+</label>
+</div>
+<div class="pt-2">
+<input class="w-full bg-surface-container-low border-outline-variant focus:border-primary focus:ring-primary rounded-lg font-body-md px-4 py-2 transition-all" placeholder="Please specify..." type="text"/>
+</div>
+</div>
+<!-- Question 2: Frequency Scale -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 survey-card-shadow space-y-4">
+<div class="space-y-1">
+<span class="text-primary font-label-lg uppercase tracking-wider">Question 3</span>
+<p class="font-headline-sm text-headline-sm text-on-surface">How often do you use AI tools for your academic tasks?</p>
+</div>
+<div class="flex flex-col gap-2">
+<div class="relative w-full h-12 flex items-center justify-between px-2 bg-surface-container-low rounded-full">
+<button class="z-10 flex-1 text-center font-label-md text-on-surface-variant hover:text-primary transition-colors">Rarely</button>
+<button class="z-10 flex-1 text-center font-label-md text-on-surface-variant hover:text-primary transition-colors">Sometimes</button>
+<button class="z-10 flex-1 text-center font-label-md text-on-surface-variant hover:text-primary transition-colors">Often</button>
+<button class="z-10 flex-1 text-center font-label-md text-on-surface-variant hover:text-primary transition-colors">Always</button>
+<div class="absolute h-10 w-[24%] bg-primary rounded-full transition-all duration-300 left-1 shadow-md flex items-center justify-center pointer-events-none" id="frequency-indicator">
+<span class="text-white text-[10px] font-bold uppercase tracking-tighter">Active</span>
+</div>
+</div>
+<div class="flex justify-between px-4 mt-1">
+<div class="w-1 h-1 rounded-full bg-outline-variant"></div>
+<div class="w-1 h-1 rounded-full bg-outline-variant"></div>
+<div class="w-1 h-1 rounded-full bg-outline-variant"></div>
+<div class="w-1 h-1 rounded-full bg-outline-variant"></div>
+</div>
+</div>
+</div>
+<!-- Question 3: Time Spent -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 survey-card-shadow space-y-4">
+<div class="space-y-1">
+<span class="text-primary font-label-lg uppercase tracking-wider">Question 4</span>
+<p class="font-headline-sm text-headline-sm text-on-surface">Approximately how much time do you spend using AI tools each day?</p>
+</div>
+<div class="space-y-3">
+<label class="flex items-center gap-4 p-4 rounded-xl bg-surface hover:bg-surface-container transition-colors cursor-pointer border border-transparent has-[:checked]:border-secondary has-[:checked]:bg-secondary/5">
+<input class="w-5 h-5 text-secondary border-outline focus:ring-secondary" name="time" type="radio"/>
+<span class="font-body-md text-on-surface">Less than 30 minutes</span>
+</label>
+<label class="flex items-center gap-4 p-4 rounded-xl bg-surface hover:bg-surface-container transition-colors cursor-pointer border border-transparent has-[:checked]:border-secondary has-[:checked]:bg-secondary/5">
+<input class="w-5 h-5 text-secondary border-outline focus:ring-secondary" name="time" type="radio"/>
+<span class="font-body-md text-on-surface">30 minutes to 1 hour</span>
+</label>
+<label class="flex items-center gap-4 p-4 rounded-xl bg-surface hover:bg-surface-container transition-colors cursor-pointer border border-transparent has-[:checked]:border-secondary has-[:checked]:bg-secondary/5">
+<input class="w-5 h-5 text-secondary border-outline focus:ring-secondary" name="time" type="radio"/>
+<span class="font-body-md text-on-surface">1–2 hours</span>
+</label>
+<label class="flex items-center gap-4 p-4 rounded-xl bg-surface hover:bg-surface-container transition-colors cursor-pointer border border-transparent has-[:checked]:border-secondary has-[:checked]:bg-secondary/5">
+<input class="w-5 h-5 text-secondary border-outline focus:ring-secondary" name="time" type="radio"/>
+<span class="font-body-md text-on-surface">More than 2 hours</span>
+</label>
+</div>
+</div>
+<!-- Action Area -->
+<div class="flex gap-4 pt-4">
+<button class="flex-1 h-12 flex items-center justify-center rounded-full bg-surface-container-high text-on-surface font-label-lg hover:bg-surface-dim transition-all" id="btn-previous">
+                Previous
+            </button>
+<button class="flex-[2] h-12 flex items-center justify-center rounded-full bg-primary text-white font-label-lg shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all" id="btn-continue">
+                Continue to Part III
+            </button>
+</div>
+<footer class="py-8 text-center text-on-surface-variant/60 text-xs font-semibold border-t border-outline-variant/20 mt-8">
+    Developed by Densio Cute AI, Student of ZDSPGC 2026
+</footer>
+</main>
+<script>
+        // Frequency slider
+        const freqButtons = document.querySelectorAll('.bg-surface-container-low button');
+        const freqIndicator = document.getElementById('frequency-indicator');
+        const freqValues = ['Rarely', 'Sometimes', 'Often', 'Always'];
+        let currentFrequency = 'Sometimes';
+
+        freqButtons.forEach((btn, index) => {
+            btn.addEventListener('click', () => {
+                const positions = ['4px', '25.5%', '50.5%', '75.5%'];
+                freqIndicator.style.left = positions[index];
+                currentFrequency = freqValues[index];
+
+                freqButtons.forEach(b => {
+                    b.classList.remove('text-primary');
+                    b.classList.add('text-on-surface-variant');
+                });
+                btn.classList.remove('text-on-surface-variant');
+                btn.classList.add('text-primary');
+            });
+        });
+
+        // Pre-fill from draft
+        const draft = SurveyDB.getDraft();
+        if (draft) {
+            // Q1 tool
+            if (draft.toolSelect) {
+                const radios = document.querySelectorAll('input[name="tool_select"]');
+                radios.forEach(r => {
+                    const label = r.closest('label');
+                    const text = label ? label.querySelector('span:last-child') : null;
+                    if (text && text.textContent.trim() === draft.toolSelect) r.checked = true;
+                });
+            }
+            // Q2 usages
+            if (draft.usages && draft.usages.length) {
+                const checkboxes = document.querySelectorAll('input[name="usage"]');
+                checkboxes.forEach(cb => {
+                    const label = cb.closest('label');
+                    const text = label ? label.querySelector('span') : null;
+                    if (text && draft.usages.includes(text.textContent.trim())) cb.checked = true;
+                });
+            }
+            // Q3 frequency
+            if (draft.frequency) {
+                const fi = freqValues.indexOf(draft.frequency);
+                if (fi !== -1) freqButtons[fi].click();
+                else freqButtons[1].click();
+            } else {
+                freqButtons[1].click();
+            }
+        } else {
+            freqButtons[1].click();
+        }
+
+        // Navigation
+        document.getElementById('btn-previous').addEventListener('click', () => {
+            window.location.href = 'profile.html';
+        });
+
+        document.getElementById('btn-continue').addEventListener('click', () => {
+            // Collect Q1
+            let toolSelect = '';
+            const checkedTool = document.querySelector('input[name="tool_select"]:checked');
+            if (checkedTool) {
+                const label = checkedTool.closest('label');
+                const span = label ? label.querySelector('span:last-child') : null;
+                toolSelect = span ? span.textContent.trim() : '';
+            }
+            const otherToolInput = document.querySelector('.pt-2 input[type="text"]');
+            const otherTool = otherToolInput ? otherToolInput.value.trim() : '';
+            if (!toolSelect && !otherTool) {
+                alert('Please select at least one AI tool (Question 1).');
+                return;
+            }
+
+            // Collect Q2 usages
+            const usageCheckboxes = document.querySelectorAll('input[name="usage"]:checked');
+            const usages = [];
+            usageCheckboxes.forEach(cb => {
+                const label = cb.closest('label');
+                const span = label ? label.querySelector('span') : null;
+                if (span) usages.push(span.textContent.trim());
+            });
+            if (usages.length < 1) {
+                alert('Please select at least one usage (Question 2).');
+                return;
+            }
+
+            // Collect time spent (Q4)
+            const timeEl = document.querySelector('input[name="time"]:checked');
+            if (!timeEl) {
+                alert('Please select time spent per day (Question 4).');
+                return;
+            }
+            const timeLabelEl = timeEl.closest('label');
+            const timeSpent = timeLabelEl ? timeLabelEl.querySelector('span').textContent.trim() : '';
+
+            SurveyDB.saveDraft({
+                toolSelect: toolSelect || otherTool,
+                otherTool,
+                usages,
+                frequency: currentFrequency,
+                timeSpent
+            });
+
+            window.location.href = 'perceptions.html';
+        });
+    </script>
+</body></html>
